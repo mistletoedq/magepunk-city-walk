@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>云游仙街 · Wuxia City Walk</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0e12; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  #app { position: fixed; inset: 0; }
+  canvas { display: block; }
+  #overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 35%, #1d2733 0%, #0b0e12 75%); color: #e8e2d5; z-index: 10; transition: opacity .5s; }
+  #overlay.hide { opacity: 0; pointer-events: none; }
+  h1 { font-size: 34px; letter-spacing: 10px; font-weight: 600; margin: 0 0 10px; }
+  .sub { color: #9aa7b4; font-size: 13px; letter-spacing: 2px; margin-bottom: 34px; }
+  #bar { width: 260px; height: 3px; background: #2a3542; border-radius: 2px; overflow: hidden; }
+  #fill { height: 100%; width: 0%; background: #d8a95c; transition: width .2s; }
+  #status { font-size: 12px; color: #8b98a5; margin-top: 12px; }
+  #start { display: none; margin-top: 26px; padding: 12px 46px; font-size: 16px; letter-spacing: 6px; color: #10141a;
+    background: #d8a95c; border: none; border-radius: 4px; cursor: pointer; }
+  #start:hover { background: #ecc27a; }
+  #hud { position: fixed; left: 0; right: 0; bottom: 14px; text-align: center; color: rgba(235,230,220,.75);
+    font-size: 12px; letter-spacing: 1px; text-shadow: 0 1px 3px rgba(0,0,0,.6); z-index: 5; pointer-events: none; }
+  #vig { position: fixed; inset: 0; pointer-events: none; z-index: 4;
+    background: radial-gradient(ellipse at center, transparent 58%, rgba(5,8,12,.38) 100%); }
+  #stick { position: fixed; width: 96px; height: 96px; border: 1.5px solid rgba(255,255,255,.35); border-radius: 50%;
+    z-index: 6; display: none; pointer-events: none; }
+  #knob { position: absolute; left: 28px; top: 28px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.35); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="vig"></div>
+<div id="hud">W A S D 移动 · 鼠标环视 · Shift 快走 · Esc 释放鼠标（触屏：左侧摇杆移动，右侧拖动环视）</div>
+<div id="stick"><div id="knob"></div></div>
+<div id="overlay">
+  <h1>云游仙街</h1>
+  <div class="sub">WUXIA CITY WALK · 实时漫游</div>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="status">正在加载场景…</div>
+  <button id="start">入 城</button>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
