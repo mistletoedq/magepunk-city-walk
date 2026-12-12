@@ -1,5 +1,12 @@
 # Magepunk City Walk — Wuxia Edition
 
+## ▶ 实时漫游 Play in your browser
+
+**https://mistletoedq.github.io/magepunk-city-walk/**
+
+点「入城」：WASD 移动 · 鼠标环视 · Shift 快走 · Esc 释放鼠标；触屏左侧摇杆移动、右侧拖动环视。
+Real-time Three.js walkthrough of the same scene (game-level shading, ~25 MB GLB).
+
 A 13-second, first-person walk through a wuxia (Chinese fantasy) city, generated entirely from code.
 
 **[xia_walk.mp4](xia_walk.mp4)** — 13 s · 1280×720 · 30 fps · AAC stereo (no-footstep mix)
